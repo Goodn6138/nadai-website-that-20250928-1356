@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glitter Button</title>
+    <style>
+        @keyframes glitter {
+            0%   { color: #ff69b4; text-shadow: 0 0 5px #ff69b4; }
+            25%  { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+            50%  { color: #00ffff; text-shadow: 0 0 5px #00ffff; }
+            75%  { color: #ff69b4; text-shadow: 0 0 10px #ff69b4n            100% { color: #ffd700; text-shadow: 0 0 5px #ffd700; }
+        }
+        #output {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            display: inline-block;
+            animation: glitter 1.5s infinite;
+            visibility: hidden;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </n</head>
+<body>
+    <button id="magicBtn">Click me!</button>
+    <div id="output">✨ Sparkling Text!</div>
+
+    <script>
+        document.getElementById('magicBtn').addEventListener('click', function() {
+            const output = document.getElementById('output');
+            output.style.visibility = 'visible';
+        });
+    </script>
+</body>
+</html>

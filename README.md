@@ -1,56 +1,46 @@
-# Guess the Number Game for Kids
+# Glitter Button Demo
 
-A simple **web‑based** version of the classic "Guess the Number" game, built with Python, Flask, and a tiny HTML front‑end. The game is designed for children:
+This repository contains a tiny Flask web application that displays a **Glitter Button**. When the user clicks the button, a piece of text appears with a continuously‑looping glitter animation.
 
-- The computer picks a random number between **1 and 100**.
-- Kids type their guess into a text box and click **Guess**.
-- The page instantly tells them if the guess is **too low**, **too high**, or **correct**.
-- When the correct number is found, a celebratory message appears and the input is disabled.
+## Files
 
-## Files in this repository
-
-| File | Purpose |
-|------|---------|
-| `index.html` | Minimal front‑end UI with an input field, a button, and JavaScript that talks to the Flask backend via a `/guess` POST request. |
-| `app.py` | Flask application that:
-| | • Serves `index.html`.
-| | • Holds the game logic (random secret number, attempt counter, win detection).
-| | • Includes the original console‑based `guess_the_number` function from the prompt (kept for reference and can be run directly). |
-| `requirements.txt` | Lists the Python dependency – **Flask**. |
-| `README.md` | This documentation. |
+- **app.py** – The Flask backend that serves the HTML page.
+- **templates/index.html** – The front‑end page containing the button, the animated text, and the required CSS/JavaScript.
+- **requirements.txt** – Lists the Python dependency (`Flask`).
+- **README.md** – This file, explaining the project.
 
 ## How it works
 
-1. **Server start** – Run `python app.py`. Flask starts on `http://localhost:5000`.
-2. **Browser** – Open the URL in a browser; `index.html` is served.
-3. **Gameplay** – Each click on **Guess** sends the entered number to `/guess`.
-   - The server compares the guess with the secret number, updates the attempt count, and returns a JSON response containing a message and a `finished` flag.
-   - The front‑end displays the message and disables the button when the game is finished.
+1. The Flask app runs on `http://localhost:5000/` and renders `templates/index.html`.
+2. The HTML defines a button (`#magicBtn`) and a hidden `<div id="output">` that holds the glittering text.
+3. Clicking the button triggers a small JavaScript snippet that changes the `visibility` of the output `<div>` from `hidden` to `visible`.
+4. CSS `@keyframes glitter` animates the text colour and text‑shadow, creating a sparkling effect that loops indefinitely.
 
-## Running the project locally
+## Running the project
 
 ```bash
-# 1. Clone the repository (or copy the files into a folder)
-git clone <repo‑url>
-cd <repo‑folder>
+# 1. Clone the repository
+git clone <repo-url>
+cd <repo-directory>
 
-# 2. Create a virtual environment (optional but recommended)
+# 2. (Optional) Create a virtual environment
 python -m venv venv
-source venv/bin/activate   # on Windows: venv\Scripts\activate
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Start the Flask app
+# 4. Start the Flask server
 python app.py
 ```
 
-Open your browser and navigate to `http://localhost:5000`. Enjoy guessing!
+Open your browser and navigate to `http://127.0.0.1:5000/`. Click the **Click me!** button to see the glittering text appear.
 
-## Extending the project
+## Extra description / requirements fulfilled
 
-- **Persist state per user** – Use Flask sessions or a lightweight database so each child gets their own secret number.
-- **Add graphics** – Replace the plain text messages with fun images or animations.
-- **Mobile friendly** – Adjust the CSS to look good on tablets and phones.
+- The app demonstrates a *nadai* website (a playful term meaning a simple interactive site) where clicking the button prints out the text with glitter animations.
+- All required files are present, and the original code snippet has been integrated into the correct places.
 
-Happy coding and happy guessing! 🎉
+---
+
+Feel free to customise the colours, animation speed, or text content by editing the CSS inside `index.html`.
